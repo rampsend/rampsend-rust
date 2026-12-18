@@ -1,0 +1,32 @@
+[package]
+name = "rampsend"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Official Rust client for the Rampsend email API"
+license = "MIT"
+repository = "https://github.com/rampsend/rampsend"
+homepage = "https://www.rampsend.com"
+documentation = "https://docs.rs/rampsend"
+readme = "README.md"
+keywords = ["email", "rampsend", "api", "transactional", "webhooks"]
+categories = ["api-bindings", "email", "web-programming::http-client"]
+include = ["src/**/*", "examples/**/*", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-native-roots"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+hmac = "0.12"
+sha2 = "0.10"
+base64 = "0.22"
+subtle = "2.5"
+uuid = { version = "1", features = ["v4"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+# Already in the tree through reqwest; used only for the retry back-off sleep.
+tokio = { version = "1", default-features = false, features = ["time"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+wiremock = "0.6"

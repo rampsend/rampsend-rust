@@ -1,0 +1,96 @@
+{
+ "secret": "whsec_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+ "now": 1797609610,
+ "tolerance_seconds": 300,
+ "cases": [
+  {
+   "name": "valid",
+   "id": "evt_01JFZ8Q4K2M3N4P5Q6R7S8T9V0",
+   "timestamp": "1797609600",
+   "signature": "v1,Omij0zkej9t+cBoBSoG9gf10xpAj2ELuFD1ya8L8r+g=",
+   "body": "{\"type\":\"email.delivered\",\"created_at\":\"2026-12-18T16:00:00Z\",\"data\":{\"email_id\":\"6f1c2a9e-4b7d-4c1e-9a53-2d8f0e7b1c44\",\"to\":\"ada@example.com\"}}",
+   "valid": true
+  },
+  {
+   "name": "valid_rotated_two_signatures",
+   "id": "evt_01JFZ8Q4K2M3N4P5Q6R7S8T9V0",
+   "timestamp": "1797609600",
+   "signature": "v1,Qwoxn22Mm1wi/L5xY238hA06OqmCuFlc4ivm+PXy9LM= v1,Omij0zkej9t+cBoBSoG9gf10xpAj2ELuFD1ya8L8r+g=",
+   "body": "{\"type\":\"email.delivered\",\"created_at\":\"2026-12-18T16:00:00Z\",\"data\":{\"email_id\":\"6f1c2a9e-4b7d-4c1e-9a53-2d8f0e7b1c44\",\"to\":\"ada@example.com\"}}",
+   "valid": true
+  },
+  {
+   "name": "wrong_secret_only",
+   "id": "evt_01JFZ8Q4K2M3N4P5Q6R7S8T9V0",
+   "timestamp": "1797609600",
+   "signature": "v1,Qwoxn22Mm1wi/L5xY238hA06OqmCuFlc4ivm+PXy9LM=",
+   "body": "{\"type\":\"email.delivered\",\"created_at\":\"2026-12-18T16:00:00Z\",\"data\":{\"email_id\":\"6f1c2a9e-4b7d-4c1e-9a53-2d8f0e7b1c44\",\"to\":\"ada@example.com\"}}",
+   "valid": false
+  },
+  {
+   "name": "tampered_body",
+   "id": "evt_01JFZ8Q4K2M3N4P5Q6R7S8T9V0",
+   "timestamp": "1797609600",
+   "signature": "v1,Omij0zkej9t+cBoBSoG9gf10xpAj2ELuFD1ya8L8r+g=",
+   "body": "{\"type\":\"email.delivered\",\"created_at\":\"2026-12-18T16:00:00Z\",\"data\":{\"email_id\":\"6f1c2a9e-4b7d-4c1e-9a53-2d8f0e7b1c44\",\"to\":\"eve@example.com\"}}",
+   "valid": false
+  },
+  {
+   "name": "wrong_id",
+   "id": "evt_01JFZ8Q4K2M3N4P5Q6R7S8T9V0X",
+   "timestamp": "1797609600",
+   "signature": "v1,Omij0zkej9t+cBoBSoG9gf10xpAj2ELuFD1ya8L8r+g=",
+   "body": "{\"type\":\"email.delivered\",\"created_at\":\"2026-12-18T16:00:00Z\",\"data\":{\"email_id\":\"6f1c2a9e-4b7d-4c1e-9a53-2d8f0e7b1c44\",\"to\":\"ada@example.com\"}}",
+   "valid": false
+  },
+  {
+   "name": "too_old",
+   "id": "evt_01JFZ8Q4K2M3N4P5Q6R7S8T9V0",
+   "timestamp": "1797609200",
+   "signature": "v1,iTUw8NALrgfDcuHdfHQuTQrbsw12WUZEk06elZjwnBQ=",
+   "body": "{\"type\":\"email.delivered\",\"created_at\":\"2026-12-18T16:00:00Z\",\"data\":{\"email_id\":\"6f1c2a9e-4b7d-4c1e-9a53-2d8f0e7b1c44\",\"to\":\"ada@example.com\"}}",
+   "valid": false
+  },
+  {
+   "name": "too_new",
+   "id": "evt_01JFZ8Q4K2M3N4P5Q6R7S8T9V0",
+   "timestamp": "1797610000",
+   "signature": "v1,/rWqDL7N6YzXYp+aF1VzH1s8QxdnLpOzmDfbqplf8FQ=",
+   "body": "{\"type\":\"email.delivered\",\"created_at\":\"2026-12-18T16:00:00Z\",\"data\":{\"email_id\":\"6f1c2a9e-4b7d-4c1e-9a53-2d8f0e7b1c44\",\"to\":\"ada@example.com\"}}",
+   "valid": false
+  },
+  {
+   "name": "non_integer_timestamp",
+   "id": "evt_01JFZ8Q4K2M3N4P5Q6R7S8T9V0",
+   "timestamp": "17976e5",
+   "signature": "v1,Omij0zkej9t+cBoBSoG9gf10xpAj2ELuFD1ya8L8r+g=",
+   "body": "{\"type\":\"email.delivered\",\"created_at\":\"2026-12-18T16:00:00Z\",\"data\":{\"email_id\":\"6f1c2a9e-4b7d-4c1e-9a53-2d8f0e7b1c44\",\"to\":\"ada@example.com\"}}",
+   "valid": false
+  },
+  {
+   "name": "unknown_version",
+   "id": "evt_01JFZ8Q4K2M3N4P5Q6R7S8T9V0",
+   "timestamp": "1797609600",
+   "signature": "v2,Omij0zkej9t+cBoBSoG9gf10xpAj2ELuFD1ya8L8r+g=",
+   "body": "{\"type\":\"email.delivered\",\"created_at\":\"2026-12-18T16:00:00Z\",\"data\":{\"email_id\":\"6f1c2a9e-4b7d-4c1e-9a53-2d8f0e7b1c44\",\"to\":\"ada@example.com\"}}",
+   "valid": false
+  },
+  {
+   "name": "empty_signature",
+   "id": "evt_01JFZ8Q4K2M3N4P5Q6R7S8T9V0",
+   "timestamp": "1797609600",
+   "signature": "",
+   "body": "{\"type\":\"email.delivered\",\"created_at\":\"2026-12-18T16:00:00Z\",\"data\":{\"email_id\":\"6f1c2a9e-4b7d-4c1e-9a53-2d8f0e7b1c44\",\"to\":\"ada@example.com\"}}",
+   "valid": false
+  },
+  {
+   "name": "truncated_signature",
+   "id": "evt_01JFZ8Q4K2M3N4P5Q6R7S8T9V0",
+   "timestamp": "1797609600",
+   "signature": "v1,Omij0zkej9t+cBoBSoG9gf10xpAj2ELuFD1ya8L8",
+   "body": "{\"type\":\"email.delivered\",\"created_at\":\"2026-12-18T16:00:00Z\",\"data\":{\"email_id\":\"6f1c2a9e-4b7d-4c1e-9a53-2d8f0e7b1c44\",\"to\":\"ada@example.com\"}}",
+   "valid": false
+  }
+ ],
+ "rampsend_signature_header_example": "t=1797609600,v1=Omij0zkej9t+cBoBSoG9gf10xpAj2ELuFD1ya8L8r+g="
+}
